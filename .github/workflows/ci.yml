@@ -27,6 +27,6 @@ jobs:
 
       - name: Run test
         run: |
-          pytest -v
+          python -m pytest -v
 
     
