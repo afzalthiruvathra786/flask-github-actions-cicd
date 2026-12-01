@@ -1,8 +1,13 @@
 name: Deploy to Dockerhub
 
+on:
+  push:
+    branches: 
+      - main
+
 jobs:
   deploy:
-  needs: test
+  needs: Test
   runs-on: ubuntu-latest
 
 steps:
