@@ -29,4 +29,30 @@ jobs:
         run: |
           python -m pytest -v
 
+
+  deploy:
+    needs: Test
+    #if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v4
+        with:
+          username: ${{ vars.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKER_ACCESS_TOCKEN }} # Verify spelling in your repo secrets!
+
+      - name: Build and push
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: true
+          tags: |
+            ${{ vars.DOCKERHUB_USERNAME }}/flask-github-actions-cicd:latest
+            ${{ vars.DOCKERHUB_USERNAME }}/flask-github-actions-cicd:${{ github.sha }}
+
     
